@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12352d">
+<meta name="description" content="تطبيق بسيط لإدارة المستودع والمخزون">
+<link rel="manifest" href="manifest.webmanifest">
+<title>مستودعي | إدارة المخزون</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#172b25;--muted:#6b7b74;--line:#e0e8e3;--green:#176b50;--green2:#e5f4ec;--red:#b83232;--shadow:0 8px 24px #173b2b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px}.hero{position:relative;background:linear-gradient(135deg,#12352d,#1d7354);color:white;border-radius:24px;padding:22px 20px;margin-bottom:16px;box-shadow:var(--shadow)}.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:26px}.hero h1{margin:0;font-size:24px}.hero p{margin:5px 0 0;color:#d3e8de;font-size:13px}.hero-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.menu-wrap{position:absolute;top:17px;left:17px;z-index:25}.menu-toggle{width:44px;height:44px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff18;color:#fff;font-size:25px;display:grid;place-items:center;line-height:1}.menu-dropdown{position:absolute;top:50px;left:0;right:auto;z-index:20;min-width:220px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:7px;box-shadow:0 12px 30px #0002}.menu-dropdown button{width:100%;text-align:right;justify-content:flex-start;border:0;background:#fff;color:var(--ink);border-radius:9px;padding:11px 12px;font-weight:700}.menu-dropdown button:hover{background:var(--green2)}.qty-entry{display:flex;align-items:stretch;gap:0;direction:rtl}.qty-entry input{flex:1;min-width:0;border-radius:11px!important}.qty-unit{display:flex;align-items:center;justify-content:center;min-width:66px;padding:0 12px;background:var(--green2);color:var(--green);border:1px solid var(--line);border-left:0;border-radius:11px 0 0 11px;font-size:12px;font-weight:800}.qty-entry.has-unit input{border-radius:0 11px 11px 0!important}.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--green);color:white}.btn-light{background:white;color:#164c3a}.btn-soft{background:var(--green2);color:var(--green)}.btn-danger{background:#fff0f0;color:var(--red)}.btn-outline{border:1px solid var(--line);background:white;color:var(--ink)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.stat{background:#ffffff12;border:1px solid #ffffff1e;border-radius:15px;padding:12px}.stat span{display:block;font-size:12px;color:#d5e8df}.stat strong{display:block;font-size:24px;margin-top:4px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{flex:1;min-width:190px;position:relative}.search input{width:100%;padding:12px 40px 12px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfb;outline:none}.search:before{content:"⌕";position:absolute;right:14px;top:7px;font-size:25px;color:var(--muted)}select,input,textarea{color:var(--ink)}.filter{padding:11px;border:1px solid var(--line);border-radius:12px;background:white}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 13px}.section-title h2{font-size:17px;margin:0}.count{font-size:12px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:12px;color:var(--muted);background:#f8faf8;font-weight:700}tbody tr:last-child td{border-bottom:0}.item-name{font-weight:750;font-size:14px}.thumb{width:42px;height:42px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}.img-preview{max-width:100px;max-height:100px;object-fit:contain;border:1px solid var(--line);border-radius:10px;padding:4px;background:#fff}.sub{display:block;color:var(--muted);font-size:11px;margin-top:4px}.code{font-family:ui-monospace,monospace;direction:ltr;display:inline-block;background:#f0f4f1;padding:5px 7px;border-radius:7px;font-size:11px}.qty{font-weight:800;font-size:15px}.low{color:var(--red)}.pressure-low{color:var(--red)!important;font-weight:900;direction:ltr;unicode-bidi:isolate;display:inline-block}.pill{display:inline-block;padding:5px 8px;border-radius:20px;background:var(--green2);color:var(--green);font-size:11px;font-weight:700}.pill.lowstock{background:#fff0f0;color:var(--red)}.row-actions{display:flex;gap:6px}.iconbtn{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 9px;color:var(--ink)}.empty{text-align:center;padding:38px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:750;color:#40554b}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:#fcfdfc;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#55a486;box-shadow:0 0 0 3px #dff3e9}.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap;margin-top:15px}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);margin:10px 0 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173d30;color:white;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:10;max-width:90%;font-size:13px}.modal-back{position:fixed;inset:0;background:#0b2119a6;display:grid;place-items:center;padding:14px;z-index:5}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:18px}.modal h2{margin:0 0 16px;font-size:19px}.foot{color:var(--muted);font-size:11px;text-align:center;padding:10px}.status{font-size:11px;color:#d9eee3;margin-top:10px}
+@media(max-width:680px){.app{padding:10px}.hero{padding:17px;border-radius:19px}.hero h1{font-size:21px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat strong{font-size:22px}.panel{padding:12px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar .btn{flex:1}.hero-actions{width:auto}.hero-actions .btn{flex:initial}.menu-dropdown{right:auto;left:0}.qty-unit{min-width:58px;padding:0 8px}.section-title{align-items:flex-start}.stat{padding:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="hero-top">
+  <div class="brand"><div class="logo">📦</div><div><h1>مستودعي</h1><p>تدبير المخزون ومكان التخزين والرقم التتبعي</p></div></div>
+  <div class="hero-actions"><button class="btn btn-light" id="addBtn">＋ إضافة مادة</button><div class="menu-wrap"><button class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button><div class="menu-dropdown hidden" id="menuDropdown"><button id="importBtn">استيراد نسخة</button><button id="backupBtn">نسخة احتياطية</button><button id="xlsxBtn">تنزيل Excel مع الصور</button><button id="exportBtn">تصدير CSV</button></div></div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><span>عدد المواد</span><strong id="statItems">0</strong></div>
+  <div class="stat"><span>مجموع الكميات المتبقية</span><strong id="statQty">0</strong></div>
+  <div class="stat"><span>مواد ناقصة</span><strong id="statLow">0</strong></div>
+  <div class="stat"><span>أماكن التخزين</span><strong id="statPlaces">0</strong></div>
+ </div>
+ <div class="status" id="saveStatus">✓ الحفظ تلقائي على هذا الجهاز</div>
+</header>
+
+<section class="panel">
+ <div class="toolbar">
+  <div class="search"><input id="search" placeholder="بحث بالاسم أو الرقم التتبعي أو المكان..." autocomplete="off" list="searchSuggestions"><datalist id="searchSuggestions"></datalist></div>
+  <select id="placeFilter" class="filter"><option value="">كل أماكن التخزين</option></select>
+  <select id="categoryFilter" class="filter"><option value="">كل الفئات</option><option>RACCORDS</option><option>Pieces Rechanges</option><option>Electrical tools</option><option>Mechanical tools</option><option>Bouteilles</option><option>THT/HT</option></select>
+  <select id="stockFilter" class="filter"><option value="all">كل المواد</option><option value="available">المواد المتوفرة</option><option value="low">المواد الناقصة</option><option value="zero">الكمية منعدمة</option></select>
+  <input id="importFile" type="file" accept=".json,application/json" class="hidden">
+ </div>
+ <p class="notice">البيانات كتتحفظ تلقائياً فهاد الجهاز. دير نسخة احتياطية من حين لآخر باش تحافظ عليها إلا مسحتي بيانات التطبيق.</p>
+</section>
+
+<section class="panel">
+ <div class="section-title"><h2>لائحة المخزون</h2><span class="count" id="shownCount">0 مادة</span></div>
+ <div class="table-wrap">
+  <table><thead><tr><th>الصورة</th><th>المادة</th><th>الفئة</th><th>الرقم التتبعي</th><th>المتبقي</th><th>الوحدة / الضغط</th><th>الحالة</th><th>المكان</th><th>العمليات</th></tr></thead><tbody id="itemsBody"></tbody></table>
+  <div class="empty" id="emptyState"><b>المستودع مازال خاوي</b>زيد أول مادة باش تبدا تسجل المخزون ديالك.</div>
+ </div>
+</section>
+<div class="foot">مستودعي • نسخة أولية قابلة للتطوير • البيانات محلية على الجهاز</div>
+</div>
+
+<div id="modalRoot" class="hidden"></div><div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+<script>
+const KEY='mustawda3i_inventory_v1';
+let items=[], editingId=null, toastTimer, formImageData='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=> 'ITM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+const DB_NAME='mustawda3i_private_db', DB_STORE='inventory', DB_KEY='all-items';
+let dbPromise;
+function openPrivateDB(){if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB غير متاح'));if(!dbPromise){dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('تعذر فتح قاعدة البيانات'));});}return dbPromise;}
+async function load(){try{const db=await openPrivateDB();const saved=await new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readonly');const req=tx.objectStore(DB_STORE).get(DB_KEY);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});if(Array.isArray(saved)){items=saved;}else{try{const legacy=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(legacy)?legacy:[]}catch(e){items=[]}if(items.length)await persistToDB(items);} $('saveStatus').textContent='✓ البيانات محفوظة داخل التطبيق';}catch(e){try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(d)?d:[]}catch(err){items=[]}$('saveStatus').textContent='⚠ التخزين الداخلي غير متاح؛ البيانات محلية مؤقتاً';}render();}
+async function persistToDB(snapshot){const db=await openPrivateDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(snapshot,DB_KEY);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('تعذر الحفظ'));tx.onabort=()=>reject(tx.error||new Error('توقف الحفظ'));});}
+let saveQueue=Promise.resolve();
+function save(){const snapshot=JSON.parse(JSON.stringify(items));saveQueue=saveQueue.then(()=>persistToDB(snapshot)).then(()=>{$('saveStatus').textContent='✓ تم الحفظ داخل التطبيق';}).catch(()=>{try{localStorage.setItem(KEY,JSON.stringify(snapshot));$('saveStatus').textContent='⚠ تم الحفظ الاحتياطي المحلي';}catch(e){$('saveStatus').textContent='⚠ تعذر الحفظ؛ صدّر نسخة احتياطية';showToast('تعذر الحفظ. صدّر نسخة احتياطية للحفاظ على المعطيات.');}});}
+function showToast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function render(){
+ const rawQ=$('search').value.trim(), q=rawQ.toLowerCase(), pf=$('placeFilter').value, cf=$('categoryFilter').value, sf=$('stockFilter').value;
+ const digits=rawQ.replace(/\D/g,''); const suggestions=items.filter(x=>((rawQ.length>=3 && String(x.name||'').toLowerCase().includes(q)) || (digits.length>=3 && String(x.code||'').replace(/\D/g,'').includes(digits)))).slice(0,8); $('searchSuggestions').innerHTML=suggestions.map(x=>`<option value="${esc(x.name)}" label="${esc(x.code)} — ${esc(x.place||'')}"></option><option value="${esc(x.code)}" label="${esc(x.name)} — ${esc(x.place||'')}"></option>`).join('');
+ const places=[...new Set(items.map(x=>x.place).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+ const old=pf;$('placeFilter').innerHTML='<option value="">كل أماكن التخزين</option>'+places.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(places.includes(old))$('placeFilter').value=old;
+ const filtered=items.filter(x=>{
+  const hay=[x.name,x.category,x.code,x.place,x.notes].join(' ').toLowerCase();
+  return (!q||hay.includes(q))&&(!$('placeFilter').value||x.place===$('placeFilter').value)&&(!cf||x.category===cf)&&(sf==='all'||(sf==='available'&&Number(x.qty)>Number(x.min))||(sf==='low'&&Number(x.qty)<=Number(x.min))||(sf==='zero'&&Number(x.qty)<=0));
+ }).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ $('statItems').textContent=items.length;
+ $('statQty').textContent=items.reduce((n,x)=>n+Number(x.qty||0),0);
+ $('statLow').textContent=items.filter(x=>Number(x.qty)<=Number(x.min)).length;
+ $('statPlaces').textContent=places.length;
+ $('shownCount').textContent=filtered.length+' مادة';
+ $('itemsBody').innerHTML=filtered.map(x=>`<tr>
+ <td>${x.image?`<img class="thumb" src="${x.image}" alt="صورة ${esc(x.name)}">`:'—'}</td>
+ <td><span class="item-name">${esc(x.name)}</span>${x.notes?`<span class="sub">${esc(x.notes)}</span>`:''}</td>
+ <td>${esc(x.category||'—')}</td>
+ <td>${x.code?`<span class="code">${esc(x.code)}</span>`:'—'}</td>
+ <td><span class="qty ${Number(x.qty)<=Number(x.min)?'low':''}">${esc(x.qty)} ${esc(x.unit==='bar'?'قطعة':(x.unit||'وحدة'))}</span><span class="sub">${Number(x.qty)<=Number(x.min)?'<span class="pill lowstock">غير متوفر — وجب التزويد</span>':'<span class="pill">متوفر</span>'}</span></td>
+ <td>${x.unit==='bar'?(x.fillBar!==undefined&&x.fillBar!==''?`<span dir="ltr" class="qty ${Number(x.fillBar)<10?'pressure-low':''}">${esc(x.fillBar)} bar</span>`:'bar') : esc(x.unit||'عدد')}</td>
+ <td><span class="pill">${esc(x.status||'مخزن')}</span></td>
+ <td>${esc(x.place||'—')}</td>
+ <td><div class="row-actions"><button class="iconbtn" title="إخراج أو إضافة كمية" onclick="movement('${x.id}')">± كمية</button><button class="iconbtn" title="تعديل" onclick="editItem('${x.id}')">✎</button><button class="iconbtn" title="حذف" onclick="deleteItem('${x.id}')">×</button></div></td>
+ </tr>`).join('');
+ $('emptyState').classList.toggle('hidden',filtered.length>0);
+}
+function openForm(item){
+ editingId=item?.id||null;
+ $('modalRoot').innerHTML=`<div class="modal-back" id="backdrop"><section class="modal" role="dialog" aria-modal="true"><h2>${item?'تعديل المادة':'إضافة مادة جديدة'}</h2>
+ <form id="itemForm"><div class="form-grid">
+ <div class="field"><label for="fName">اسم المادة *</label><input id="fName" required maxlength="120" value="${esc(item?.name||'')}" placeholder="مثال: Disjoncteur HT"></div>
+ <div class="field"><label for="fCode">الرقم التتبعي / المرجعي (اختياري)</label><input id="fCode" maxlength="80" value="${esc(item?.code||'')}" placeholder="يمكن تركه فارغاً"></div>
+ <div class="field"><label for="fCategory">الفئة *</label><select id="fCategory" required>${['RACCORDS','Pieces Rechanges','Electrical tools','Mechanical tools','Bouteilles','THT/HT'].map(c=>`<option value="${c}" ${c===(item?.category||'RACCORDS')?'selected':''}>${c}</option>`).join('')}</select></div>
+ <div class="field"><label for="fQty">الكمية المتبقية *</label><div class="qty-entry" id="qtyEntry"><input id="fQty" type="number" min="0" step="any" required value="${esc(item?.qty??0)}"><span id="qtyUnitLabel" class="qty-unit">${esc(item?.unit||'عدد')}</span></div></div>
+ <div class="field"><label for="fUnit">الوحدة</label><select id="fUnit">${['عدد','قطعة','وحدة','علبة','متر','لتر','كيلوغرام','جهاز','bar'].map(u=>`<option ${u===(item?.unit||'عدد')?'selected':''}>${u}</option>`).join('')}</select><div id="fillBarWrap" class="${(item?.unit||'عدد')==='bar'?'':'hidden'}" style="margin-top:6px"><label for="fFillBar">قيمة الضغط / الملء (bar) — اختياري</label><input id="fFillBar" type="number" min="0" step="any" value="${esc(item?.fillBar??'')}" placeholder="مثال: 6.5 bar"></div></div>
+ <div class="field"><label for="fStatus">حالة المادة</label><select id="fStatus"><option value="مخزن" ${(!item?.status||item?.status==='مخزن')?'selected':''}>مخزن</option><option value="قيد الاستعمال" ${item?.status==='قيد الاستعمال'?'selected':''}>قيد الاستعمال حالياً</option></select></div>
+ <div class="field"><label for="fPlace">مكان التخزين *</label><input id="fPlace" required maxlength="100" value="${esc(item?.place||'')}" placeholder="اكتب حرفين لاقتراح الأماكن" list="placeSuggestions" autocomplete="off"><datalist id="placeSuggestions">${[...new Set(items.map(x=>x.place).filter(Boolean))].map(p=>`<option value="${esc(p)}"></option>`).join('')}</datalist></div>
+ <div class="field"><label for="fMin">حد التنبيه عند النقص</label><input id="fMin" type="number" min="0" step="any" value="${esc(item?.min??0)}"></div>
+ <div class="field full"><label for="fImage">صورة المادة (اختياري)</label><input id="fImage" type="file" accept="image/*"><div id="imagePreviewBox">${item?.image?`<img class="img-preview" src="${item.image}" alt="معاينة الصورة"> <button type="button" class="btn btn-danger" id="removeImageBtn">حذف الصورة</button>`:'<span class="notice">اختار صورة من الهاتف؛ غادي تتضمن فملف Excel.</span>'}</div></div>
+ <div class="field full"><label for="fNotes">ملاحظات</label><textarea id="fNotes" rows="2" maxlength="500" placeholder="معلومات إضافية...">${esc(item?.notes||'')}</textarea></div>
+ </div><div class="form-actions"><button class="btn btn-primary" type="submit">حفظ المادة</button><button class="btn btn-outline" type="button" id="cancelForm">إلغاء</button></div></form></section></div>`;
+ $('modalRoot').classList.remove('hidden');
+ function updateUnitDisplay(){const unit=$('fUnit').value; $('fillBarWrap').classList.toggle('hidden',unit!=='bar'); $('qtyUnitLabel').textContent=unit; $('qtyUnitLabel').classList.toggle('hidden',unit==='bar'); $('qtyEntry').classList.toggle('has-unit',unit!=='bar');} $('fUnit').onchange=updateUnitDisplay; updateUnitDisplay();
+ formImageData=item?.image||'';
+ $('fImage').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('اختار ملف صورة');return;}try{formImageData=await compressImage(file);$('imagePreviewBox').innerHTML=`<img class="img-preview" src="${formImageData}" alt="معاينة الصورة"><button type="button" class="btn btn-danger" id="removeImageBtn">حذف الصورة</button>`;$('removeImageBtn').onclick=()=>{formImageData='';$('fImage').value='';$('imagePreviewBox').innerHTML='<span class="notice">ما كايناش صورة مضافة.</span>'};}catch(err){showToast('ما قدرناش نقراو الصورة');}};
+ if($('removeImageBtn'))$('removeImageBtn').onclick=()=>{formImageData='';$('fImage').value='';$('imagePreviewBox').innerHTML='<span class="notice">ما كايناش صورة مضافة.</span>'};
+ $('cancelForm').onclick=closeModal;
+ $('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});
+ $('itemForm').onsubmit=e=>{
+  e.preventDefault();
+  const data={id:item?.id||uid(),name:$('fName').value.trim(),code:$('fCode').value.trim(),category:$('fCategory').value,qty:Number($('fQty').value),unit:$('fUnit').value,fillBar:$('fFillBar').value===''?'':Number($('fFillBar').value),status:$('fStatus').value,place:$('fPlace').value.trim(),min:Number($('fMin').value||0),notes:$('fNotes').value.trim(),image:formImageData,updatedAt:new Date().toISOString()};
+  if(data.code && items.some(x=>String(x.code||'').toLowerCase()===data.code.toLowerCase()&&x.id!==data.id)){showToast('هاد الرقم التتبعي مستعمل من قبل');return;}
+  if(item){items=items.map(x=>x.id===item.id?{...x,...data}:x)}else{data.createdAt=data.updatedAt;items.push(data)}
+  save();render();closeModal();showToast(item?'تم تعديل المادة':'تمت إضافة المادة بنجاح');
+ };
+}
+function closeModal(){$('modalRoot').classList.add('hidden');$('modalRoot').innerHTML='';editingId=null}
+function editItem(id){const x=items.find(i=>i.id===id);if(x)openForm(x)}
+function deleteItem(id){const x=items.find(i=>i.id===id);if(!x)return;if(confirm('واش متأكد بغيتي تحذف "'+x.name+'"؟')){items=items.filter(i=>i.id!==id);save();render();showToast('تم حذف المادة')}}
+function movement(id){
+ const x=items.find(i=>i.id===id);if(!x)return;
+ $('modalRoot').innerHTML=`<div class="modal-back" id="backdrop"><section class="modal"><h2>تغيير الكمية: ${esc(x.name)}</h2><p>المتوفر دابا: <b>${esc(x.qty)} ${esc(x.unit)}</b></p><form id="moveForm"><div class="form-grid"><div class="field"><label>نوع العملية</label><select id="mType"><option value="in">إدخال للمخزون (+)</option><option value="out">إخراج من المخزون (−)</option></select></div><div class="field"><label>الكمية</label><input id="mQty" type="number" min="0.0001" step="any" required></div><div class="field full"><label>سبب / مرجع العملية (اختياري)</label><input id="mNote" maxlength="200" placeholder="مثال: تسليم للفريق"></div></div><div class="form-actions"><button class="btn btn-primary" type="submit">تأكيد العملية</button><button class="btn btn-outline" type="button" id="cancelMove">إلغاء</button></div></form></section></div>`;
+ $('modalRoot').classList.remove('hidden');$('cancelMove').onclick=closeModal;$('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')closeModal()});
+ $('moveForm').onsubmit=e=>{e.preventDefault();const n=Number($('mQty').value),type=$('mType').value;if(!(n>0))return;if(type==='out'&&n>Number(x.qty)){showToast('الكمية المطلوبة أكبر من المتوفر');return;}x.qty=Number((Number(x.qty)+(type==='in'?n:-n)).toFixed(4));x.updatedAt=new Date().toISOString();x.history=x.history||[];x.history.push({type,qty:n,note:$('mNote').value.trim(),date:x.updatedAt});save();render();closeModal();showToast('تم تحديث المخزون')};
+}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const max=700,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',0.78));};img.src=reader.result;};reader.readAsDataURL(file);});}
+async function exportXLSX(){
+ if(!items.length){showToast('ما كايناش مواد باش تصدّر');return;}
+ if(!window.ExcelJS){showToast('خاص الاتصال بالإنترنت لتحميل مكتبة Excel؛ عاود المحاولة');return;}
+ try{
+  showToast('كنوجد جدول Excel منسق بالصور...');
+  const wb=new ExcelJS.Workbook();wb.creator='مستودعي';wb.subject='جدول المخزون';wb.created=new Date();wb.modified=new Date();
+  const ws=wb.addWorksheet('المخزون',{views:[{rightToLeft:true,state:'frozen',ySplit:4,showGridLines:false}]});
+  ws.columns=[
+   {header:'الصورة',key:'photo',width:15},
+   {header:'اسم المادة',key:'name',width:30},
+   {header:'الفئة',key:'category',width:24},
+   {header:'الرقم التتبعي',key:'code',width:22},
+   {header:'الكمية المتبقية',key:'qty',width:17},
+   {header:'الوحدة / الضغط',key:'unitPressure',width:20},
+   {header:'الحالة',key:'status',width:17},
+   {header:'مكان التخزين',key:'place',width:24},
+   {header:'ملاحظات',key:'notes',width:34}
+  ];
+  const lastCol=ws.columns.length;
+  ws.mergeCells(1,1,1,lastCol);const title=ws.getCell(1,1);title.value='مستودعي | جدول المخزون';title.font={name:'Arial',size:18,bold:true,color:{argb:'FFFFFFFF'}};title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF12352D'}};title.alignment={horizontal:'center',vertical:'middle'};ws.getRow(1).height=38;
+  ws.mergeCells(2,1,2,lastCol);const subtitle=ws.getCell(2,1);subtitle.value='جدول المواد المسجلة • تاريخ التصدير: '+new Date().toLocaleDateString('fr-CA');subtitle.font={name:'Arial',size:10,color:{argb:'FF40554B'},italic:true};subtitle.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE5F4EC'}};subtitle.alignment={horizontal:'center',vertical:'middle'};ws.getRow(2).height=23;
+  ws.mergeCells(3,1,3,lastCol);ws.getCell(3,1).value='';ws.getRow(3).height=8;
+  const headerRow=ws.getRow(4);headerRow.values=ws.columns.map(c=>c.header);headerRow.height=32;
+  headerRow.eachCell(cell=>{cell.font={name:'Arial',size:11,bold:true,color:{argb:'FFFFFFFF'}};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF176B50'}};cell.alignment={horizontal:'center',vertical:'middle',wrapText:true};cell.border={top:{style:'medium',color:{argb:'FF12352D'}},bottom:{style:'medium',color:{argb:'FF12352D'}},left:{style:'thin',color:{argb:'FFFFFFFF'}},right:{style:'thin',color:{argb:'FFFFFFFF'}}};});
+  items.forEach((x,i)=>{
+   const rowNo=i+5;
+   const unitPressure=x.unit==='bar'?(x.fillBar!==undefined&&x.fillBar!==''&&x.fillBar!==null?String(x.fillBar)+' bar':'bar'):(x.unit||'عدد');
+   const row=ws.getRow(rowNo);row.values=['',x.name||'',x.category||'',x.code||'',Number(x.qty||0),unitPressure,x.status||'مخزن',x.place||'',x.notes||''];row.height=x.image?66:30;
+   row.eachCell({includeEmpty:true},cell=>{
+    cell.font={name:'Arial',size:10,color:{argb:'FF172B25'}};
+    cell.alignment={vertical:'middle',horizontal:cell.col===2||cell.col===7||cell.col===8?'right':'center',wrapText:true};
+    cell.border={top:{style:'thin',color:{argb:'FFE0E8E3'}},bottom:{style:'thin',color:{argb:'FFE0E8E3'}},left:{style:'thin',color:{argb:'FFE0E8E3'}},right:{style:'thin',color:{argb:'FFE0E8E3'}}};
+    if(i%2===1)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF4F8F5'}};
+   });
+   row.getCell(5).numFmt='#,##0.##';row.getCell(5).font={name:'Arial',size:11,bold:true,color:{argb:Number(x.qty||0)<=Number(x.min||0)?'FFB83232':'FF176B50'}};
+   if(x.status==='مستعمل')row.getCell(7).font={name:'Arial',size:10,bold:true,color:{argb:'FF805B12'}};
+   if(x.image&&x.image.startsWith('data:image/')){
+    const ext=x.image.startsWith('data:image/png')?'png':'jpeg';
+    const imageId=wb.addImage({base64:x.image.split(',')[1],extension:ext});
+    ws.addImage(imageId,{tl:{col:0,row:rowNo-1},br:{col:1,row:rowNo},editAs:'oneCell'});
+   }
+  });
+  ws.autoFilter={from:{row:4,column:1},to:{row:Math.max(4,items.length+4),column:lastCol}};
+  ws.views=[{rightToLeft:true,state:'frozen',ySplit:4,showGridLines:false}];
+  ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9,printTitlesRow:'1:4',margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.2,footer:0.2}};
+  ws.headerFooter={oddFooter:'&Cمستودعي • صفحة &P من &N'};
+  const buffer=await wb.xlsx.writeBuffer();download('جدول-المخزون-مستودعي-'+new Date().toISOString().slice(0,10)+'.xlsx',buffer,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');showToast('تم تنزيل جدول Excel المنسق مع الصور');
+ }catch(e){console.error(e);showToast('وقع خطأ فإعداد Excel؛ جرب صور أقل أو نسخة احتياطية');}
+}
+function exportCSV(){const cols=[['name','اسم المادة'],['category','الفئة'],['code','الرقم التتبعي (اختياري)'],['qty','الكمية المتبقية'],['fillBar','الملء (bar)'],['status','الحالة'],['unit','الوحدة'],['place','مكان التخزين'],['min','حد التنبيه'],['notes','ملاحظات']];const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\uFEFF'+[cols.map(c=>cell(c[1])).join(';'),...items.map(x=>cols.map(c=>cell(x[c[0]])).join(';'))].join('\r\n');download('مخزون-مستودعي.csv',csv,'text/csv;charset=utf-8');showToast('تم تصدير لائحة المخزون')}
+function backup(){download('mustawda3i-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'Mustawda3i',version:1,exportedAt:new Date().toISOString(),items},null,2),'application/json');showToast('تم إنشاء النسخة الاحتياطية')}
+function importBackup(file){const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);const arr=Array.isArray(data)?data:data.items;if(!Array.isArray(arr))throw Error();if(!confirm('الاستيراد غادي يعوض اللائحة الحالية. واش نكملو؟'))return;items=arr.map(x=>({...x,id:x.id||uid(),name:String(x.name||''),code:String(x.code||uid()),qty:Number(x.qty||0),min:Number(x.min||0)}));save();render();showToast('تم استيراد النسخة')}catch(e){showToast('الملف غير صالح أو ماشي نسخة مستودعي')}};r.readAsText(file)}
+$('menuToggle').onclick=()=>{const menu=$('menuDropdown'),opening=menu.classList.contains('hidden');menu.classList.toggle('hidden');$('menuToggle').setAttribute('aria-expanded',String(opening));};document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap')){$('menuDropdown').classList.add('hidden');$('menuToggle').setAttribute('aria-expanded','false');}});$('addBtn').onclick=()=>openForm();$('xlsxBtn').onclick=()=>{ $('menuDropdown').classList.add('hidden');exportXLSX();};$('exportBtn').onclick=()=>{ $('menuDropdown').classList.add('hidden');exportCSV();};$('backupBtn').onclick=()=>{ $('menuDropdown').classList.add('hidden');backup();};$('importBtn').onclick=()=>{ $('menuDropdown').classList.add('hidden');$('importFile').click();};$('importFile').onchange=e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value=''};$('search').oninput=render;$('placeFilter').onchange=render;$('categoryFilter').onchange=render;$('stockFilter').onchange=render;
+load();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
